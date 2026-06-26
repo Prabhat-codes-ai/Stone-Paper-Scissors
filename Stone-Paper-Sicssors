@@ -1,0 +1,166 @@
+print("Stone Paper and Sissors game")
+
+import random
+#Random module for enabling computer make random decisions.
+
+
+computer_choices=["stone","paper","sissors"]
+"""Computer will chose from this list"""
+
+
+user=input("Enter your choice Single Match(1) or 5points round(2):").upper()
+#Taking your input so Game mode can be choossen.
+
+if user=="1":
+    def match():
+        user_choice=input("stone,paper,sissors:").upper()
+        """
+        Since player can write in different ways like:
+        STONE,stone,STone,etc
+        so it would be beneficial if input is converted into a common format
+        for easy comparisons.
+        """
+        computer=random.choice(computer_choices)
+        #.choice() is a method of random module.
+
+        #Now calculating results
+        #following are the all possible situations that can occur:
+        if user_choice=="STONE" and computer=="stone":
+            print(f"Computer choice:{computer}")
+            print("Tie Match")
+        elif user_choice=="STONE" and computer=="paper":
+            print(f"Computer choice:{computer}")
+            print("Computer Won")
+        elif user_choice=="STONE" and computer=="sissors":
+            print(f"Computer choice:{computer}")
+            print("Player Won")
+        elif user_choice=="PAPER" and computer=="stone":
+            print(f"Computer choice:{computer}")
+            print("Player Won")
+        elif user_choice=="PAPER" and computer=="paper":
+            print(f"Computer choice:{computer}")
+            print("Tie Match")
+        elif user_choice=="PAPER" and computer=="sissors":
+            print(f"Computer choice:{computer}")
+            print("Computer Won")
+        elif user_choice=="SISSORS" and computer=="stone":
+            print(f"Computer choice:{computer}")
+            print("Computer Won")
+        elif user_choice=="SISSORS" and computer=="paper":
+            print(f"Computer choice:{computer}")
+            print("Player Won")
+        elif user_choice=="SISSORS" and computer=="sissors":
+            print(f"Computer choice:{computer}")
+            print("Tie Match")
+        else:
+            print("Invalid response")
+            match()
+
+        print("Wanna play more hit play:")
+        wants=input().upper()
+        if wants=="PLAY":
+            user=input("Enter your choice Single Match(1) or 5points round(2):").upper()
+            #Taking your input so Game mode can be choossen.
+            if user=="1":
+                match()
+            if user=="2":
+                matc_h()
+                   
+        else:
+            print("Thanks for playing")
+            
+           
+    match()
+
+elif user=="2":
+    def matc_h():
+        round=0
+        #calculating no of rounds played.
+        total_user_won=0
+        #calculating total no of rounds that user won.
+        total_com_won=0
+        #calculating total no of rounds that computer won.
+        for i in range(5):
+            user_choice=input("stone,paper,sissors:").upper()
+      
+            computer=random.choice(computer_choices)
+
+            #Now calculating results
+        
+            if user_choice=="STONE" and computer=="stone":
+                print(f"Computer choice:{computer}")
+                print("Tie Round.")
+                round+=1
+                #with everyround 1 is added
+
+            elif user_choice=="STONE" and computer=="paper":
+                print(f"Computer choice:{computer}")
+                print("Computer Won this round.")
+                round+=1
+                total_com_won+=1
+            elif user_choice=="STONE" and computer=="sissors":
+                print(f"Computer choice:{computer}")
+                print("Player Won this round.")
+                round+=1
+                total_user_won+=1
+            elif user_choice=="PAPER" and computer=="stone":
+                print(f"Computer choice:{computer}")
+                print("Player Won this round.")
+                round+=1
+                total_user_won+=1
+            elif user_choice=="PAPER" and computer=="paper":
+                print(f"Computer choice:{computer}")
+                print("Tie Round.")
+                round+=1
+            elif user_choice=="PAPER" and computer=="sissors":
+                print(f"Computer choice:{computer}")
+                print("Computer Won this round.")
+                round+=1
+                total_com_won+=1
+            elif user_choice=="SISSORS" and computer=="stone":
+                print(f"Computer choice:{computer}")
+                print("Computer Won this round.")
+                round+=1
+                total_com_won+=1
+            elif user_choice=="SISSORS" and computer=="paper":
+                print(f"Computer choice:{computer}")
+                print("Player Won this round.")
+                round+=1
+                total_user_won+=1
+            elif user_choice=="SISSORS" and computer=="sissors":
+                print(f"Computer choice:{computer}")
+                print("Tie Round")
+                round+=1
+            else:
+                print("Invalid response")
+                matc_h()
+            if round==5:
+                if total_com_won > total_user_won:
+                    print(f"Computer Score: {total_com_won}")
+                    print(f"Player Score: {total_user_won}")
+                    print("Computer Won")
+                elif total_com_won <  total_user_won:
+                    print(f"Computer Score: {total_com_won}")
+                    print(f"Player Score: {total_user_won}")
+                    print("Player Won")
+                else:
+                    print(f"Computer Score: {total_com_won}")
+                    print(f"Player Score: {total_user_won}")
+                    print("Tie Match")      
+
+        print("Wanna play more hit play:")
+        wants=input().upper()
+        if wants=="PLAY":
+            user=input("Enter your choice Single Match(1) or 5points round(2):").upper()
+            #Taking your input so Game mode can be choossen. 
+            if user=="1":
+                match()
+            if user=="2":
+                matc_h()       
+        else:
+            print("Thanks for playing")
+    matc_h()
+        
+
+
+
